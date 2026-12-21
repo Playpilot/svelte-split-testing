@@ -1,7 +1,7 @@
 <script>
   import { page } from '$app/stores'
   import SplitTest from '$lib/SplitTest.svelte'
-  import { performSplitTestAction } from '$lib/splitTesting.js'
+  import { performSplitTestAction } from '$lib/splitTesting'
 
   const colors = {
     Pink: '#d453f7',

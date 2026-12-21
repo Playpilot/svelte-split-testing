@@ -1,4 +1,4 @@
-import { serverGetSplitTestIdentifier } from '$lib/splitTesting.js'
+import { serverGetSplitTestIdentifier } from '$lib/splitTesting'
 
 /** @type {import('./$types').LayoutServerLoad} */
 export async function load({ cookies }) {

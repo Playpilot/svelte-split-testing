@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { performSplitTestAction } from '../lib/splitTesting.js'
+import { performSplitTestAction } from '../lib/splitTesting'
 
 describe('splitTesting.js', () => {
   describe('performSplitTestAction', () => {

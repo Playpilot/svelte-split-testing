@@ -1,7 +1,7 @@
 <script>
   import { BROWSER } from 'esm-env'
   import { getContext, onMount } from 'svelte'
-  import { clientGetSplitTestIdentifier, getVariant, sendToDataLayer } from './splitTesting.js'
+  import { clientGetSplitTestIdentifier, getVariant, sendToDataLayer } from './splitTesting'
 
   /**
    * @typedef {Object} Props
