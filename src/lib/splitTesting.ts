@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from 'uuid'
 import { prng_alea as seedrandom } from 'esm-seedrandom'
 import type { Cookies } from '@sveltejs/kit';
 
-type TrackingData = { action: string; key: string; variant: string }
+export type TrackingData = { action: string; key: string; variant: string }
 
 const oneYear = 365 * 864e5
 

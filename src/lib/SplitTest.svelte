@@ -1,27 +1,27 @@
-<script>
+<script lang="ts">
   import { BROWSER } from 'esm-env'
   import { getContext, onMount } from 'svelte'
-  import { clientGetSplitTestIdentifier, getVariant, sendToDataLayer } from './splitTesting'
+  import { clientGetSplitTestIdentifier, getVariant, sendToDataLayer } from './splitTesting.js'
+  import type { TrackingData } from './splitTesting.js'
+  import type { Snippet } from 'svelte'
 
-  /**
-   * @typedef {Object} Props
-   * @property {string} [key] - Key to identify this split test. This is the name you will see in GTM.
-   * @property {function|null} [onView] - Optional function to be calling the view tracking action to override the default GTM action
-   * @property {string[]} [variants] - Different variants to be used in the split test. The actual names don't matter, but they will help you identify the shown variant in GTM.
-   * @property {string} [variant] - Current variant. This is exported to be used with `bind:variant`
-   * @property {import('svelte').Snippet<[any]>} [children]
-   */
+  interface Props {
+   key: string // Key to identify this split test. This is the name you will see in GTM.
+   onView?: ((options: TrackingData) => void) | null // Optional function to be calling the view tracking action to override the default GTM action
+   variants?: string[] // Different variants to be used in the split test. The actual names don't matter, but they will help you identify the shown variant in GTM.
+   variant?: string // Current variant. This is exported to be used with `bind:variant`
+   children?: Snippet<[any]> // Content that will be displayed aas part of the split test
+  }
 
-  /** @type {Props} */
   let {
     key = 'Some Key',
     onView = null,
     variants = ['Variant A', 'Variant B'],
     variant = $bindable(''),
     children
-  } = $props()
+  }: Props = $props()
 
-  const identifier = getContext('splitTestIdentifier') ?? clientGetSplitTestIdentifier()
+  const identifier = getContext<string>('splitTestIdentifier') ?? clientGetSplitTestIdentifier()
   const force = getParam()
 
   variant = getVariant({ key, variants, identifier, force })
